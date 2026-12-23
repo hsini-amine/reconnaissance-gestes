@@ -74,6 +74,15 @@ def compter(participant, session, geste):
     return sum(f"_s{session:02d}_" in f.name for f in fichiers), len(fichiers)
 
 
+def geste_suivant(geste, compteurs, objectif):
+    """Premier geste incomplet après celui-ci, ou le même si tout est fini."""
+    debut = GESTES.index(geste) + 1
+    for candidat in GESTES[debut:] + GESTES[:debut]:
+        if compteurs[candidat][0] < objectif:
+            return candidat
+    return geste
+
+
 def collecter(participant, session, geste, objectif, source):
     verifier_parametres()
     camera = ouvrir_camera(source)
@@ -121,7 +130,10 @@ def collecter(participant, session, geste, objectif, source):
                 precedente, rafale = None, False
                 message = f"Geste choisi : {geste}"
             elif touche == ord("r") and fond is not None:
-                rafale = not rafale
+                if compteurs[geste][0] >= objectif:
+                    message = f"{geste} est deja fini : choisissez un autre geste (1-5)"
+                else:
+                    rafale = not rafale
             elif touche == ord("u") and enregistrees:
                 chemin, g = enregistrees.pop()
                 chemin.unlink(missing_ok=True)
@@ -143,8 +155,11 @@ def collecter(participant, session, geste, objectif, source):
                     compteurs[geste] = compter(participant, session, geste)
                     message = f"Enregistree : {chemin.name}"
                     if rafale and compteurs[geste][0] >= objectif:
-                        rafale = False
-                        message = "Objectif atteint : changez de geste"
+                        rafale, termine = False, geste
+                        geste = geste_suivant(geste, compteurs, objectif)
+                        precedente = None
+                        message = (f"{termine} fini ! Montrez {geste}, puis appuyez sur r"
+                                   if geste != termine else "Tous les gestes sont finis : appuyez sur q")
     finally:
         camera.release()
         cv2.destroyAllWindows()
