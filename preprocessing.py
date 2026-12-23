@@ -195,7 +195,19 @@ def traiter_roi(roi, fond, parametres=PARAMETRES):
     return resultat
 
 
-# --- Affichage ---
+# --- Clavier et affichage ---
+
+# Touches des chiffres d'un clavier AZERTY pressées sans Maj
+CHIFFRES_AZERTY = {"&": "1", "é": "2", '"': "3", "'": "4", "(": "5", "à": "0"}
+
+
+def lire_touche():
+    """Code de la touche pressée, quel que soit l'état de Verr. Maj."""
+    caractere = chr(cv2.waitKey(1) & 0xFF)
+    if caractere == chr(255):       # aucune touche
+        return 255
+    return ord(CHIFFRES_AZERTY.get(caractere, caractere.lower()))
+
 
 def ecrire(image, texte, position, couleur=(255, 255, 255), taille=0.55):
     """Texte avec contour noir. Les polices OpenCV ne gèrent pas les accents."""
@@ -282,7 +294,7 @@ def demonstration(source):
                 cv2.imshow("Etapes du traitement", planche_etapes(roi, resultat))
             cv2.imshow("Webcam", affichage)
 
-            touche = cv2.waitKey(1) & 0xFF
+            touche = lire_touche()
             if touche == ord("q"):
                 break
             if touche == ord("b"):

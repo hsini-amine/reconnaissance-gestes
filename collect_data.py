@@ -16,7 +16,7 @@ import numpy as np
 from preprocessing import (
     DOSSIER_DATASET, DOSSIER_RESULTATS, GESTES, PARAMETRES, TAILLE_ROI,
     TAILLE_SILHOUETTE, annoter_frame, ecrire, enregistrer_image, extraire_roi,
-    lire_frame, lire_image, ouvrir_camera, pretraiter, traiter_roi, vignette,
+    lire_frame, lire_image, lire_touche, ouvrir_camera, pretraiter, traiter_roi, vignette,
 )
 
 IMAGES_PAR_GESTE = 50           # minimum par participant et par geste
@@ -119,7 +119,7 @@ def collecter(participant, session, geste, objectif, source):
                     vignette(resultat.masque, "Masque"),
                     vignette(resultat.silhouette, "Image enregistree")]))
 
-            touche = cv2.waitKey(1) & 0xFF
+            touche = lire_touche()
             if touche == ord("q"):
                 break
             if touche == ord("b"):

@@ -18,7 +18,7 @@ import numpy as np
 from features import extraire
 from preprocessing import (
     DOSSIER_RESULTATS, GESTES, RACINE, Parametres, annoter_frame, ecrire,
-    enregistrer_image, extraire_roi, lire_frame, lire_image, ouvrir_camera,
+    enregistrer_image, extraire_roi, lire_frame, lire_image, lire_touche, ouvrir_camera,
     pretraiter, traiter_roi, vignette,
 )
 
@@ -298,7 +298,7 @@ def executer(participant, source):
             cv2.imshow("Reconnaissance de gestes", fenetre)
             cv2.imshow("Diaporama", diaporama.image())
 
-            touche = cv2.waitKey(1) & 0xFF
+            touche = lire_touche()
             if touche == ord("q"):
                 break
             if touche == ord("b"):
