@@ -1,0 +1,8 @@
+# Données personnelles : partagées uniquement par un lien privé
+dataset/
+models/
+resultats/
+images/
+
+.venv/
+__pycache__/
