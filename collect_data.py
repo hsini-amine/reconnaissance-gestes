@@ -206,6 +206,8 @@ if __name__ == "__main__":
     analyseur.add_argument("--objectif", type=int, default=25,
                            help="images par geste pour cette session (25 x 2 sessions = 50)")
     analyseur.add_argument("--camera", type=int, default=0)
+    analyseur.add_argument("--consentement", action="store_true",
+                           help="le participant a déjà donné son accord")
     analyseur.add_argument("--verifier", action="store_true", help="contrôle le dataset")
     arguments = analyseur.parse_args()
 
@@ -213,8 +215,10 @@ if __name__ == "__main__":
         raise SystemExit(0 if verifier_dataset() else 1)
     if arguments.participant is None or arguments.session is None:
         analyseur.error("--participant et --session sont obligatoires pour la collecte")
-    if input("Le participant a-t-il donné son consentement ? (o/n) ").strip().lower() != "o":
-        raise SystemExit("Collecte annulée.")
+    if not arguments.consentement:
+        reponse = input("Le participant a-t-il donné son consentement ? (o/n) ")
+        if reponse.strip().lower() != "o":
+            raise SystemExit("Collecte annulée.")
     try:
         collecter(arguments.participant, arguments.session, arguments.geste,
                   arguments.objectif, arguments.camera)
