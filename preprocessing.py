@@ -34,7 +34,7 @@ class Parametres:
     """Réglages de la segmentation, à ajuster ici après expérimentation."""
 
     noyau_gaussien: int = 5     # 3 ou 5
-    seuil: int = 30             # 15, 30 ou 50
+    seuil: int = 15             # 15, 30 ou 50
     noyau_ouverture: int = 3    # 3 ou 5
     noyau_fermeture: int = 3    # 3 ou 5
     aire_min: int = 4000        # en pixels, sous ce seuil : aucune main
