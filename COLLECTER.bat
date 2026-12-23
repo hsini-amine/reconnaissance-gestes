@@ -21,9 +21,10 @@ if not exist ".venv\pret_collecte.txt" (
   echo ok> ".venv\pret_collecte.txt"
 )
 echo.
-choice /c 23 /m "Votre numéro de participant"
+choice /c 234 /m "Votre numéro de participant"
 set PARTICIPANT=2
 if errorlevel 2 set PARTICIPANT=3
+if errorlevel 3 set PARTICIPANT=4
 choice /c 12 /m "Numéro de la session"
 set SESSION=1
 if errorlevel 2 set SESSION=2

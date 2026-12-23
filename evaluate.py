@@ -1,6 +1,7 @@
 """Comparaison des quatre modèles sur le participant 03 (étape 15, section 8).
 
     python evaluate.py                  # tableau, matrices de confusion, erreurs
+    python evaluate.py --participant 4  # test complémentaire, résultats à part
     python evaluate.py --temps-reel     # bilan des essais enregistrés par app.py
 """
 
@@ -21,7 +22,7 @@ from sklearn.metrics import (
 
 from features import charger_images, extraire
 from preprocessing import DOSSIER_MODELES, DOSSIER_RESULTATS, GESTES
-from train import CONFIGURATIONS, separer
+from train import CONFIGURATIONS, PARTICIPANT_TEST, PARTICIPANTS_ENTRAINEMENT
 
 FICHIER_ESSAIS = DOSSIER_RESULTATS / "tests_temps_reel.csv"
 
@@ -89,13 +90,19 @@ def ecrire_csv(chemin, lignes):
         sortie.writerows(lignes)
 
 
-def evaluer():
+def evaluer(participant=PARTICIPANT_TEST):
+    """Évalue les modèles sur une personne absente de l'entraînement."""
+    if participant in PARTICIPANTS_ENTRAINEMENT:
+        raise SystemExit("Ce participant a servi à l'entraînement : test impossible.")
+    dossier = DOSSIER_RESULTATS
+    if participant != PARTICIPANT_TEST:
+        dossier = DOSSIER_RESULTATS / f"participant_{participant:02d}"
     donnees = charger_images()
-    _, test = separer(donnees)
+    test = donnees.participants == participant
     images, y, fichiers = donnees.images[test], donnees.y[test], donnees.fichiers[test]
     if len(y) == 0:
-        raise SystemExit("Aucune image du participant 03 : l'évaluation est impossible.")
-    print(f"Test : {len(y)} images (participant 03)")
+        raise SystemExit(f"Aucune image du participant {participant:02d} : évaluation impossible.")
+    print(f"Test : {len(y)} images (participant {participant:02d})")
     if len(y) < 250:
         print("Attention : l'énoncé demande au moins 250 images de test.")
 
@@ -111,12 +118,12 @@ def evaluer():
         erreurs += [{"modele": nom, "fichier": f, "reel": r, "predit": p}
                     for f, r, p in zip(fichiers, y, predictions[nom]) if r != p]
 
-    DOSSIER_RESULTATS.mkdir(parents=True, exist_ok=True)
-    ecrire_csv(DOSSIER_RESULTATS / "comparaison_modeles.csv", lignes)
-    ecrire_csv(DOSSIER_RESULTATS / "erreurs.csv",
+    dossier.mkdir(parents=True, exist_ok=True)
+    ecrire_csv(dossier / "comparaison_modeles.csv", lignes)
+    ecrire_csv(dossier / "erreurs.csv",
                erreurs or [{"modele": "", "fichier": "", "reel": "", "predit": ""}])
-    tracer_confusions(y, predictions, DOSSIER_RESULTATS / "matrices_confusion.png")
-    tracer_erreurs(images, y, predictions, DOSSIER_RESULTATS / "silhouettes_mal_classees.png")
+    tracer_confusions(y, predictions, dossier / "matrices_confusion.png")
+    tracer_erreurs(images, y, predictions, dossier / "silhouettes_mal_classees.png")
 
     print(f"\n{'Modèle':<18}{'Accuracy':>10}{'Précision':>11}{'Rappel':>9}{'F1':>9}{'ms/image':>10}")
     for l in lignes:
@@ -127,7 +134,7 @@ def evaluer():
     print("\nImpact sur le F1 macro :")
     print(f"  HOG au lieu des pixels : k-NN {f1['M3'] - f1['M1']:+.3f}, SVM {f1['M4'] - f1['M2']:+.3f}")
     print(f"  SVM au lieu de k-NN    : pixels {f1['M2'] - f1['M1']:+.3f}, HOG {f1['M4'] - f1['M3']:+.3f}")
-    print("Résultats :", DOSSIER_RESULTATS)
+    print("Résultats :", dossier)
 
 
 def bilan_temps_reel():
@@ -155,7 +162,10 @@ if __name__ == "__main__":
     analyseur = argparse.ArgumentParser(description="Évaluation des modèles.")
     analyseur.add_argument("--temps-reel", action="store_true",
                            help="bilan des essais faits avec app.py")
-    if analyseur.parse_args().temps_reel:
+    analyseur.add_argument("--participant", type=int, default=PARTICIPANT_TEST,
+                           help="personne testée (3 par défaut)")
+    arguments = analyseur.parse_args()
+    if arguments.temps_reel:
         bilan_temps_reel()
     else:
-        evaluer()
+        evaluer(arguments.participant)

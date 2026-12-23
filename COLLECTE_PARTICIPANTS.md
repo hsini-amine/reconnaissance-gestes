@@ -12,7 +12,7 @@ noir et blanc de la main sont enregistrées, jamais le visage.
 | Participant 1 | Sessions 1 et 2, entraînement des modèles, rapport |
 | Participant 2 | Sessions 1 et 2 (images d'entraînement) |
 | Participant 3 | Sessions 1 et 2 (images de test) |
-| Personne 4 | Tests en temps réel avec `app.py`, une fois le modèle entraîné |
+| Participant 4 | Sessions 1 et 2 (test complémentaire), puis tests en temps réel avec `app.py` |
 
 ## Il vous faut
 
@@ -25,7 +25,7 @@ noir et blanc de la main sont enregistrées, jamais le visage.
 1. Sur la page GitHub : bouton vert **Code**, puis **Download ZIP**.
 2. Clic droit sur le ZIP, puis **Extraire tout**, dans un dossier au chemin court
    comme `C:\gestes`.
-3. Double-cliquez sur `COLLECTER.bat`. Tapez votre numéro de participant (2 ou 3),
+3. Double-cliquez sur `COLLECTER.bat`. Tapez votre numéro de participant (2, 3 ou 4),
    puis le numéro de la session (1 ou 2).
 4. Si vous acceptez de participer, tapez `o`, puis Entrée.
 5. Cliquez sur la fenêtre « Collecte ». Main et corps **hors** du rectangle, appuyez sur `b`.

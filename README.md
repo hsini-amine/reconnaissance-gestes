@@ -62,7 +62,7 @@ python collect_data.py --participant 1 --session 1
 `q` quitter. Bougez légèrement la main pendant la rafale (position, distance,
 orientation) : les images presque identiques sont refusées.
 
-Les participants 2 et 3 peuvent le faire chez eux avec `COLLECTER.bat` : voir le
+Les participants 2, 3 et 4 peuvent le faire chez eux avec `COLLECTER.bat` : voir le
 [guide des participants](COLLECTE_PARTICIPANTS.md).
 
 Contrôle des effectifs, des noms et de la qualité :
@@ -83,6 +83,14 @@ python evaluate.py
 
 Les participants 01 et 02 servent à l'entraînement, le participant 03 au test.
 M4 (HOG + SVM) est le modèle final, fixé à l'avance.
+
+Le participant 04 est facultatif. Il ne sert jamais à l'entraînement et ne change pas
+les résultats principaux : c'est un test complémentaire sur une deuxième personne
+inconnue, avec des résultats enregistrés à part dans `resultats/participant_04/`.
+
+```powershell
+python evaluate.py --participant 4
+```
 
 ### 4. Lancer l'application
 
