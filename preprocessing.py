@@ -8,6 +8,7 @@ Lancé directement, ce module affiche toutes les étapes en direct :
 """
 
 import argparse
+import sys
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -80,7 +81,11 @@ def lire_image(chemin, mode=cv2.IMREAD_COLOR):
 # --- Étape 1 : flux vidéo ---
 
 def ouvrir_camera(source=0):
-    camera = cv2.VideoCapture(source)
+    # Sous Windows, DirectShow ouvre la caméra bien plus vite
+    api = cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY
+    camera = cv2.VideoCapture(source, api)
+    if not camera.isOpened():
+        camera = cv2.VideoCapture(source)
     camera.set(cv2.CAP_PROP_FRAME_WIDTH, LARGEUR_FRAME)
     camera.set(cv2.CAP_PROP_FRAME_HEIGHT, HAUTEUR_FRAME)
     if not camera.isOpened():
