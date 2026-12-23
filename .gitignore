@@ -6,3 +6,6 @@ images/
 
 .venv/
 __pycache__/
+
+# Fichiers renvoyés par les participants
+A_RENVOYER_*.zip

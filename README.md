@@ -62,6 +62,9 @@ python collect_data.py --participant 1 --session 1
 `q` quitter. Bougez légèrement la main pendant la rafale (position, distance,
 orientation) : les images presque identiques sont refusées.
 
+Les participants 2 et 3 peuvent le faire chez eux avec `COLLECTER.bat` : voir le
+[guide des participants](COLLECTE_PARTICIPANTS.md).
+
 Contrôle des effectifs, des noms et de la qualité :
 
 ```powershell
